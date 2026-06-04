@@ -1,5 +1,5 @@
 /* Pusula GK — service worker (offline-first) */
-const CACHE = "pusula-gk-v1";
+const CACHE = "pusula-gk-v2";
 const ASSETS = ["./","./index.html","./questions.js","./manifest.webmanifest",
   "./icon-192.png","./icon-512.png","./icon-512-maskable.png","./apple-touch-icon-180.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});

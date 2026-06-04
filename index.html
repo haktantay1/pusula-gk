@@ -477,12 +477,21 @@ function Premium(){return `<div class="head"><button class="back" onclick="nav('
     <li><span class="ic">📊</span><div><b>Detaylı Analizler</b><br><span>Konu konu ustalık ve gelişim grafikleri</span></div></li>
     <li><span class="ic">🚀</span><div><b>Reklamsız & sınırsız</b><br><span>Tüm 1000+ soruya tam erişim</span></div></li>
   </ul>
-  <div class="price">₺149,99 <span style="font-size:14px;color:var(--muted);font-weight:600">/ tek seferlik</span></div>
-  <button class="btn amber" onclick="buyPro()">⭐ Premium'u Aç</button>
-  <button class="btn ghost" onclick="restorePro()">Satın alımı geri yükle</button>
-  <p class="note">Bu bir demo açılış ekranıdır. Mağaza sürümünde satın alma, Google Play Billing / Apple StoreKit ile bağlanır (README'ye bakın).</p>`}
-function buyPro(){S.set.premium=true;saveSet();toast("Premium etkin! ⭐ (demo)");nav("home")}
-function restorePro(){toast("Geri yüklenecek satın alım bulunamadı")}
+  <div class="panel" style="text-align:center">
+    <div style="font-weight:700;margin-bottom:4px">🔑 Premium kodunu gir</div>
+    <p class="note" style="margin-bottom:12px">Premium kodu satın aldığın yerden gelir. Kodu girince tüm özellikler açılır.</p>
+    <input id="pcode" placeholder="PGK-______" autocapitalize="characters" autocomplete="off"
+      style="width:100%;padding:14px;font-size:18px;text-align:center;letter-spacing:2px;border-radius:12px;
+      border:2px solid var(--border);background:var(--surface-2);color:var(--text);font-weight:700;text-transform:uppercase"/>
+    <button class="btn amber" style="margin-top:12px" onclick="applyCode()">⭐ Premium'u Aç</button>
+  </div>
+  <p class="note">Premium'u nereden alabileceğini bilmiyorsan uygulama sağlayıcısıyla iletişime geç.</p>`}
+function validCode(code){var m=/^PGK-?(\d{6})$/.exec((code||"").trim().toUpperCase().replace(/\s/g,""));
+  if(!m)return false;var d=m[1].split("").map(Number);
+  var exp=(d[0]*3+d[1]*7+d[2]*1+d[3]*9+11)%100;return d[4]*10+d[5]===exp}
+function applyCode(){var el=document.getElementById("pcode");var c=el?el.value:"";
+  if(validCode(c)){S.set.premium=true;saveSet();toast("Premium etkin! ⭐ Teşekkürler");nav("home")}
+  else{toast("Kod geçersiz. Tekrar dene.");buzz([40,40,40])}}
 
 /* ---- settings ---- */
 function Settings(){const s=S.set;return `<div class="head"><button class="back" onclick="nav('home')">←</button><h2>⚙️ Ayarlar</h2></div>
