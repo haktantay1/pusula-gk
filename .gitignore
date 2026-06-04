@@ -1,0 +1,9 @@
+# Yayına çıkmayanlar (kaynak/üreteç gizli kalsın)
+gen_questions.py
+make_icons.py
+questions.json
+*.md
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

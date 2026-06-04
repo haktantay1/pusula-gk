@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#4f46e5">
+<title>Pusula GK — Genel Kültür</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pusula GK">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#4f46e5; --primary-2:#6366f1; --teal:#0d9488; --amber:#f59e0b; --rose:#e11d48;
+  --c-TARIH:#d97706; --c-INKILAP:#e11d48; --c-COGRAFYA:#0d9488; --c-VATANDASLIK:#2563eb; --c-KULTUR:#7c3aed;
+  --bg:#eef1f9; --surface:#fff; --surface-2:#f5f7fc; --text:#0f172a; --muted:#64748b;
+  --border:#e2e8f0; --ok:#16a34a; --no:#e11d48;
+  --sh-sm:0 1px 3px rgba(15,23,42,.09); --sh:0 6px 20px rgba(15,23,42,.10); --sh-lg:0 16px 40px rgba(15,23,42,.18);
+  --r:18px;
+}
+[data-theme="dark"]{
+  --primary:#818cf8; --primary-2:#6366f1; --bg:#0b1020; --surface:#151c2e; --surface-2:#1d2638;
+  --text:#e7ecf6; --muted:#93a0b8; --border:#283349;
+  --sh-sm:0 1px 3px rgba(0,0,0,.4); --sh:0 6px 20px rgba(0,0,0,.45); --sh-lg:0 16px 40px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px;
+  line-height:1.6;color:var(--text);background:var(--bg);transition:background .3s,color .3s;overflow-x:hidden}
+h1,h2,h3{font-family:'Sora',sans-serif;font-weight:700;line-height:1.2}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+::selection{background:var(--amber);color:#1a1200}
+.wrap{max-width:680px;margin:0 auto;min-height:100vh;min-height:100dvh;
+  padding:calc(16px + env(safe-area-inset-top)) calc(15px + env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) calc(15px + env(safe-area-inset-left));
+  display:flex;flex-direction:column;gap:15px}
+.fade{animation:fade .34s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.94)}55%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes ringfill{from{stroke-dashoffset:var(--c)}to{stroke-dashoffset:var(--o)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+/* top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--teal));
+  display:grid;place-items:center;font-size:22px;box-shadow:var(--sh-sm)}
+.brand h1{font-size:18px} .brand p{font-size:11.5px;color:var(--muted);font-weight:600}
+.iconbtn{width:42px;height:42px;border-radius:12px;background:var(--surface);box-shadow:var(--sh-sm);
+  display:grid;place-items:center;font-size:18px;transition:.18s}
+.iconbtn:hover{transform:translateY(-2px)}
+
+/* level card */
+.levelcard{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-radius:var(--r);
+  padding:16px 18px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.levelcard::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12)}
+.levelcard .lt{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.levelcard .rank{font-family:'Sora';font-weight:800;font-size:19px}
+.levelcard .lvl{font-size:12.5px;opacity:.9;font-weight:600}
+.levelcard .xp{font-size:12.5px;font-weight:700;background:rgba(255,255,255,.18);padding:5px 11px;border-radius:20px}
+.xpbar{height:8px;background:rgba(255,255,255,.22);border-radius:5px;margin-top:12px;overflow:hidden;position:relative;z-index:1}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#fde68a,var(--amber));border-radius:5px;transition:width .6s}
+
+/* stat strip */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.scard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px 8px;text-align:center;box-shadow:var(--sh-sm)}
+.scard .n{font-family:'Sora';font-weight:800;font-size:21px;color:var(--primary)}
+.scard .l{font-size:11px;color:var(--muted);font-weight:600;margin-top:1px}
+
+/* daily ring */
+.daily{display:flex;align-items:center;gap:15px;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh-sm)}
+.ring{width:62px;height:62px;flex-shrink:0}
+.ring text{font-family:'Sora';font-weight:800}
+.daily .dt{font-weight:700;font-size:15px}
+.daily .ds{font-size:12.5px;color:var(--muted)}
+
+/* buttons */
+.btn{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-radius:14px;
+  padding:16px;font-size:16px;font-weight:700;width:100%;box-shadow:0 6px 18px rgba(79,70,229,.32);
+  transition:.18s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:translateY(0)}
+.btn.amber{background:linear-gradient(135deg,var(--amber),#f97316);box-shadow:0 6px 18px rgba(245,158,11,.34)}
+.btn.teal{background:linear-gradient(135deg,var(--teal),#0891b2);box-shadow:0 6px 18px rgba(13,148,136,.3)}
+.btn.ghost{background:var(--surface);color:var(--text);border:1.5px solid var(--border);box-shadow:var(--sh-sm)}
+.lbl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:3px 2px -3px}
+
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.mode{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:15px;text-align:left;
+  box-shadow:var(--sh-sm);transition:.18s;position:relative}
+.mode:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.mode .e{font-size:25px} .mode .t{font-weight:700;font-size:14.5px;margin-top:6px}
+.mode .d{font-size:11.5px;color:var(--muted)}
+.mode .lock{position:absolute;top:11px;right:11px;font-size:13px;background:var(--amber);color:#1a1200;
+  border-radius:20px;padding:2px 8px;font-weight:800}
+
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.cat{background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--c);border-radius:14px;
+  padding:13px 14px;text-align:left;box-shadow:var(--sh-sm);transition:.18s}
+.cat:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.cat .cn{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:7px}
+.cat .cm{font-size:11.5px;color:var(--muted);margin-top:2px}
+.cat .cbar{height:6px;border-radius:4px;background:var(--border);margin-top:8px;overflow:hidden}
+.cat .cbar i{display:block;height:100%;background:var(--c);border-radius:4px}
+
+/* study */
+.prog{height:8px;background:var(--border);border-radius:5px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--teal));transition:width .35s}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:700;padding:5px 11px;border-radius:20px;background:var(--surface-2);border:1px solid var(--border);color:var(--muted)}
+.qcard{background:var(--surface);border-radius:var(--r);padding:22px 20px;box-shadow:var(--sh);border-left:5px solid var(--primary)}
+.qx{font-size:17.5px;line-height:1.65;font-weight:500}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:13px;align-items:flex-start;padding:15px;background:var(--surface);border:2px solid var(--border);
+  border-radius:14px;text-align:left;font-size:15.5px;transition:.15s;min-height:54px;width:100%}
+.opt:hover:not(:disabled){border-color:var(--primary);background:var(--surface-2)}
+.opt .L{width:30px;height:30px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border);
+  display:grid;place-items:center;font-weight:800;flex-shrink:0;font-size:14px}
+.opt.ok{border-color:var(--ok);background:rgba(22,163,74,.12);animation:pop .3s}.opt.ok .L{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.no{border-color:var(--no);background:rgba(225,29,72,.1)}.opt.no .L{background:var(--no);color:#fff;border-color:var(--no)}
+.opt .mk{margin-left:auto;font-weight:800;font-size:18px}
+.act{display:flex;gap:10px}
+.act .g{flex:1;background:var(--surface);border:1.5px solid var(--border);border-radius:13px;padding:13px;font-weight:600;color:var(--muted)}
+
+.banner{display:flex;align-items:center;gap:12px;padding:15px 18px;border-radius:15px;color:#fff;font-weight:800;font-size:18px}
+.banner.ok{background:linear-gradient(135deg,#15803d,#16a34a)}
+.banner.no{background:linear-gradient(135deg,#be123c,#e11d48);animation:shake .4s}
+.banner .x{font-size:26px} .banner .xp{margin-left:auto;font-size:14px;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:20px}
+.expl{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:15px 17px}
+.expl .h{font-weight:700;color:var(--primary);font-size:14px;margin-bottom:6px}
+.expl .b{font-size:14.5px;line-height:1.6}
+.expl .tag{display:inline-block;margin-top:9px;font-size:11.5px;font-weight:700;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:3px 9px;border-radius:20px}
+.rate{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:14px;box-shadow:var(--sh-sm)}
+.rate .h{text-align:center;font-size:13.5px;color:var(--muted);font-weight:600;margin-bottom:10px}
+.rrow{display:flex;gap:7px}
+.rb{flex:1;padding:11px 3px;border-radius:12px;border:2px solid var(--border);background:var(--surface-2);text-align:center;
+  font-size:11px;font-weight:600;display:flex;flex-direction:column;gap:3px;transition:.15s}
+.rb .e{font-size:22px} .rb:hover{transform:translateY(-3px);border-color:var(--primary)}
+
+/* head w/ back */
+.head{display:flex;align-items:center;gap:11px}
+.back{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:9px 13px;font-weight:600;box-shadow:var(--sh-sm)}
+.head h2{font-size:19px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:16px 18px;box-shadow:var(--sh-sm)}
+.panel h3{font-size:15px;margin-bottom:12px}
+.bar{margin-bottom:11px}
+.bar .l{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:4px}
+.bar .tr{height:10px;background:var(--border);border-radius:6px;overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:6px;transition:width .5s}
+
+/* heatmap */
+.heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;overflow-x:auto;padding-bottom:4px}
+.heat span{width:13px;height:13px;border-radius:3px;background:var(--border)}
+/* achievements */
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.abadge{background:var(--surface-2);border:1px solid var(--border);border-radius:13px;padding:12px 8px;text-align:center;opacity:.45;transition:.2s}
+.abadge.on{opacity:1;border-color:var(--amber);background:linear-gradient(180deg,rgba(245,158,11,.12),var(--surface))}
+.abadge .e{font-size:27px} .abadge .n{font-size:11px;font-weight:700;margin-top:4px} .abadge .d{font-size:10px;color:var(--muted)}
+
+/* premium */
+.pro-hero{background:linear-gradient(135deg,#4f46e5,#7c3aed,#0d9488);color:#fff;border-radius:var(--r);padding:24px 20px;text-align:center;box-shadow:var(--sh)}
+.pro-hero .c{font-size:46px} .pro-hero h2{font-size:22px;margin:6px 0} .pro-hero p{opacity:.92;font-size:14px}
+.pro-list{list-style:none;display:flex;flex-direction:column;gap:11px}
+.pro-list li{display:flex;gap:11px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 15px;box-shadow:var(--sh-sm)}
+.pro-list .ic{font-size:21px} .pro-list b{font-size:14.5px} .pro-list span{font-size:12.5px;color:var(--muted)}
+.price{text-align:center;font-family:'Sora';font-weight:800;font-size:26px}
+.note{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.5}
+
+/* exam */
+.ebar{position:sticky;top:env(safe-area-inset-top);z-index:5;background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:var(--sh-sm);flex-wrap:wrap}
+.ebar .tm{font-family:'Sora';font-weight:800;font-size:17px}.ebar .tm.warn{color:var(--no)}
+.enav{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px}
+.qn{aspect-ratio:1;border-radius:8px;border:1.5px solid var(--border);background:var(--surface);font-weight:700;font-size:12px;display:grid;place-items:center}
+.qn.ans{background:var(--primary);color:#fff;border-color:var(--primary)}.qn.cur{outline:3px solid var(--amber)}
+
+/* settings */
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
+.row:last-child{border:0}.row .t{font-weight:600;font-size:14.5px}.row .d{font-size:12px;color:var(--muted)}
+.tog{width:52px;height:30px;border-radius:16px;background:var(--border);position:relative;transition:.2s;flex-shrink:0}
+.tog.on{background:var(--ok)}.tog i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}.tog.on i{left:25px}
+.step{display:flex;align-items:center;gap:9px}.step button{width:34px;height:34px;border-radius:9px;background:var(--surface-2);border:1px solid var(--border);font-size:18px;font-weight:700}.step .v{font-weight:800;min-width:30px;text-align:center}
+.danger{background:rgba(225,29,72,.12);color:var(--no);border:1.5px solid var(--no);border-radius:13px;padding:13px;font-weight:700;width:100%}
+
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  background:var(--text);color:var(--bg);padding:12px 20px;border-radius:30px;font-weight:600;font-size:14px;box-shadow:var(--sh-lg);z-index:60;animation:fade .3s;max-width:90%}
+.levelup{position:fixed;inset:0;background:rgba(15,23,42,.6);display:grid;place-items:center;z-index:70;animation:fade .3s}
+.levelup .box{background:var(--surface);border-radius:24px;padding:30px;text-align:center;box-shadow:var(--sh-lg);animation:pop .5s}
+.levelup .c{font-size:64px;animation:pulse 1s infinite}.levelup h2{font-size:24px;margin:10px 0 4px;color:var(--primary)}
+.confetti{position:fixed;width:10px;height:14px;top:-20px;z-index:65;border-radius:2px}
+.center{text-align:center;color:var(--muted);padding:30px}
+@media(max-width:480px){.wrap{padding-left:13px;padding-right:13px}.qx{font-size:16.5px}.rb{font-size:9.5px}.rb .e{font-size:19px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="questions.js"></script>
+<script>
+"use strict";
+const CAT={
+ TARIH:{n:"Tarih",e:"🏛️",c:"#d97706"}, INKILAP:{n:"İnkılap Tarihi",e:"🇹🇷",c:"#e11d48"},
+ COGRAFYA:{n:"Coğrafya",e:"🌍",c:"#0d9488"}, VATANDASLIK:{n:"Vatandaşlık",e:"⚖️",c:"#2563eb"},
+ KULTUR:{n:"Genel Kültür",e:"🎭",c:"#7c3aed"}};
+const CK=Object.keys(CAT), LET=["A","B","C","D","E"], DAY=864e5;
+const RANKS=[["Çaylak",0],["Öğrenci",120],["Araştırmacı",350],["Bilgin",800],["Uzman",1600],["Üstat",3200],["Bilge",6400],["Efsane",12800]];
+
+const S={q:[],byId:{},prog:{},stats:{},set:{},view:"home",params:{},sess:null,i:0,sel:null,info:null,timer:null,qStart:0,exam:null};
+
+/* ---------- storage ---------- */
+function load(){
+  try{S.prog=JSON.parse(localStorage.getItem("pgk_prog"))||{}}catch(e){S.prog={}}
+  try{S.stats=JSON.parse(localStorage.getItem("pgk_stats"))||{}}catch(e){S.stats={}}
+  try{S.set=JSON.parse(localStorage.getItem("pgk_set"))||{}}catch(e){S.set={}}
+  S.set=Object.assign({sound:true,haptics:true,theme:"light",goal:20,premium:false,onboarded:false},S.set);
+  S.stats=Object.assign({xp:0,answered:0,correct:0,streak:0,last:null,daily:{},ach:[],lastChallenge:null},S.stats);
+  document.documentElement.setAttribute("data-theme",S.set.theme);
+}
+const saveP=()=>localStorage.setItem("pgk_prog",JSON.stringify(S.prog));
+const saveS=()=>localStorage.setItem("pgk_stats",JSON.stringify(S.stats));
+const saveSet=()=>localStorage.setItem("pgk_set",JSON.stringify(S.set));
+
+/* ---------- utils ---------- */
+const esc=s=>(s==null?"":String(s)).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function mul(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,rng){arr=arr.slice();rng=rng||Math.random;for(let i=arr.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+function nav(v,p){clearInterval(S.timer);S.timer=null;S.view=v;S.params=p||{};render();scrollTo(0,0)}
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2000)}
+function buzz(ms){if(S.set.haptics&&navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
+function todayStr(){return new Date().toISOString().slice(0,10)}
+
+/* ---------- gamification ---------- */
+function rankOf(xp){let r=RANKS[0],nx=null;for(let i=0;i<RANKS.length;i++){if(xp>=RANKS[i][1]){r=RANKS[i];nx=RANKS[i+1]||null}}return{name:r[0],lvl:RANKS.indexOf(r)+1,base:r[1],next:nx}}
+function levelPct(xp){const r=rankOf(xp);if(!r.next)return 100;return Math.min(100,Math.round((xp-r.base)/(r.next[1]-r.base)*100))}
+function acc(){return S.stats.answered?Math.round(S.stats.correct/S.stats.answered*100):0}
+
+/* ---------- SM-2 ---------- */
+function sm2(id,q){const d=S.prog[id]||{};let rep=d.rep||0,ef=d.ef||2.5,iv=d.iv||0;
+  if(q>=3){iv=rep===0?1:rep===1?6:Math.round(iv*ef);rep++}else{rep=0;iv=1}
+  ef=Math.max(1.3,ef+0.1-(5-q)*(0.08+(5-q)*0.02));
+  return{rep,ef:Math.round(ef*100)/100,iv,next:new Date(Date.now()+iv*DAY).toISOString()}}
+const due=p=>p.filter(q=>{const x=S.prog[q.id];return x&&x.next&&new Date(x.next)<=new Date()});
+const fresh=p=>p.filter(q=>!S.prog[q.id]);
+
+/* ---------- session builder ---------- */
+function interleave(qs){const g={};qs.forEach(q=>(g[q.category]=g[q.category]||[]).push(q));
+  Object.values(g).forEach(a=>a.sort(()=>Math.random()-.5));const o=[],ks=Object.keys(g);let m=1;
+  while(m){m=0;for(const k of ks)if(g[k].length){o.push(g[k].shift());m=1}}return o}
+function build(opt){opt=opt||{};let pool=S.q.slice();
+  if(opt.category)pool=pool.filter(q=>q.category===opt.category);
+  if(opt.sub)pool=pool.filter(q=>q.sub===opt.sub);
+  const n=opt.count||S.set.goal||20;let s=[];
+  if(opt.mode==="review")s=shuffle(due(pool));
+  else if(opt.mode==="weak")s=shuffle(pool.filter(q=>{const x=S.prog[q.id];return x&&x.att>=2&&x.cor/x.att<0.6}));
+  else if(opt.mode==="topic"||opt.mode==="quick")s=shuffle(pool);
+  else{const d=shuffle(due(pool)).slice(0,Math.floor(n*0.6));const f=shuffle(fresh(pool)).slice(0,n-d.length);s=interleave(shuffle(d.concat(f)))}
+  if(opt.mode!=="mixed")s=interleave(s);
+  return s.slice(0,n)}
+
+/* ---------- record + xp + achievements ---------- */
+function record(id,correct,rating){
+  const q=S.byId[id],p=S.prog[id]||{att:0,cor:0,hist:[]};
+  p.att++;if(correct)p.cor++;p.last=Date.now();
+  let qual=rating;if(correct&&qual<3)qual=3;if(!correct&&qual>2)qual=2;
+  const r=sm2(id,qual);Object.assign(p,r);p.hist=(p.hist||[]);p.hist.push({d:Date.now(),c:correct});if(p.hist.length>15)p.hist=p.hist.slice(-15);
+  S.prog[id]=p;
+  S.stats.answered++;if(correct)S.stats.correct++;
+  const gain=correct?(8+(q.difficulty||2)*3+(S.info&&S.info.combo?Math.min(S.info.combo,6):0)):2;
+  S.stats.xp+=gain;
+  const t=todayStr();S.stats.daily[t]=(S.stats.daily[t]||0)+1;
+  updateStreak();saveP();saveS();
+  return gain;
+}
+function updateStreak(){const t=todayStr(),y=new Date(Date.now()-DAY).toISOString().slice(0,10);
+  if(S.stats.last===t)return;S.stats.streak=S.stats.last===y?(S.stats.streak||0)+1:1;S.stats.last=t}
+function todayCount(){return S.stats.daily[todayStr()]||0}
+
+const ACHS=[
+ {id:"first",e:"🌱",n:"İlk Adım",d:"1 soru çöz",f:s=>s.answered>=1},
+ {id:"fifty",e:"📚",n:"Çalışkan",d:"50 soru çöz",f:s=>s.answered>=50},
+ {id:"fivehund",e:"🎓",n:"Azimli",d:"500 soru",f:s=>s.answered>=500},
+ {id:"streak3",e:"🔥",n:"Seri 3",d:"3 gün üst üste",f:s=>s.streak>=3},
+ {id:"streak7",e:"⚡",n:"Maratoncu",d:"7 gün seri",f:s=>s.streak>=7},
+ {id:"sharp",e:"🎯",n:"Keskin Nişancı",d:"%85 doğruluk (100+ soru)",f:s=>s.answered>=100&&s.correct/s.answered>=0.85},
+ {id:"lvl5",e:"⭐",n:"Uzman",d:"5. seviye",f:s=>rankOf(s.xp).lvl>=5},
+ {id:"xp1000",e:"💎",n:"Bin XP",d:"1000 XP topla",f:s=>s.xp>=1000},
+ {id:"explorer",e:"🧭",n:"Kâşif",d:"Her kategoriden çöz",f:s=>CK.every(c=>S.q.some(q=>q.category===c&&S.prog[q.id]))},
+];
+function checkAch(){const got=[];ACHS.forEach(a=>{if(!S.stats.ach.includes(a.id)&&a.f(S.stats)){S.stats.ach.push(a.id);got.push(a)}});if(got.length){saveS();got.forEach((a,i)=>setTimeout(()=>toast(`🏅 Başarım: ${a.n}`),i*900))}}
+
+/* ---------- audio ---------- */
+const AU={ctx:null,t(f,v,d,delay){if(!S.set.sound)return;try{if(!this.ctx)this.ctx=new(window.AudioContext||window.webkitAudioContext)();
+  const t=this.ctx.currentTime+(delay||0),o=this.ctx.createOscillator(),g=this.ctx.createGain();o.connect(g);g.connect(this.ctx.destination);
+  o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d)}catch(e){}},
+  ok(){this.t(523,.13,.12,0);this.t(659,.13,.12,.1);this.t(784,.15,.18,.2)},no(){this.t(220,.15,.18,0);this.t(175,.15,.22,.14)},up(){this.t(523,.14,.13,0);this.t(659,.14,.13,.12);this.t(784,.14,.13,.24);this.t(1047,.16,.25,.36)}};
+
+/* ---------- premium ---------- */
+const PREMIUM_MODES={exam:1,challenge:1};
+function needPro(feat){if(S.set.premium)return false;if(PREMIUM_MODES[feat]){nav("premium");return true}return false}
+
+/* ================= RENDER ================= */
+function render(){const a=document.getElementById("app");
+  const R={home:Home,study:Study,answer:Answer,results:Results,stats:Stats,settings:Settings,premium:Premium,
+    exam:Exam,examEnd:ExamEnd,topics:Topics,onboard:Onboard}[S.view]||Home;
+  a.innerHTML=`<div class="wrap fade">${R()}</div>`;
+  if(S.view==="study")startQTimer();if(S.view==="exam")startExamTimer();
+}
+/* ---- onboarding ---- */
+function Onboard(){return `
+  <div style="margin:auto 0;text-align:center;display:flex;flex-direction:column;gap:18px">
+    <div class="brand" style="justify-content:center"><div class="mark" style="width:64px;height:64px;font-size:34px">🧭</div></div>
+    <div><h1 style="font-size:27px">Pusula GK</h1><p style="color:var(--muted);margin-top:4px">Genel Kültürde yolunu bulan akıllı çalışma asistanı</p></div>
+    <div class="panel" style="text-align:left">
+      <h3>✨ Seni neler bekliyor?</h3>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;font-size:14px">
+        <li>📝 <b>1000+ özgün soru</b> · 5 kategori</li>
+        <li>🧠 Bilimsel <b>aralıklı tekrar</b> (unutmadan önce sorar)</li>
+        <li>🏆 XP, seviyeler, başarımlar ve seri takibi</li>
+        <li>📊 Detaylı ilerleme ve zayıf konu analizi</li>
+      </ul>
+    </div>
+    <div class="panel" style="text-align:left">
+      <div class="row" style="border:0;padding:6px 0"><div><div class="t">Günlük hedefin</div><div class="d">Her gün kaç soru?</div></div>
+      <div class="step"><button onclick="ob(-5)">−</button><span class="v" id="obg">20</span><button onclick="ob(5)">+</button></div></div>
+    </div>
+    <button class="btn amber" onclick="finishOb()">🚀 Başla</button>
+    <p class="note">Veriler yalnızca cihazında saklanır.</p>
+  </div>`}
+let obGoal=20;
+function ob(d){obGoal=Math.max(5,Math.min(60,obGoal+d));document.getElementById("obg").textContent=obGoal}
+function finishOb(){S.set.goal=obGoal;S.set.onboarded=true;saveSet();nav("home")}
+
+/* ---- home ---- */
+function ring(pct){const r=26,c=2*Math.PI*r,o=c*(1-pct/100);return `
+  <svg class="ring" viewBox="0 0 62 62"><circle cx="31" cy="31" r="${r}" fill="none" stroke="var(--border)" stroke-width="7"/>
+  <circle cx="31" cy="31" r="${r}" fill="none" stroke="var(--teal)" stroke-width="7" stroke-linecap="round"
+    stroke-dasharray="${c}" stroke-dashoffset="${o}" transform="rotate(-90 31 31)"/>
+  <text x="31" y="36" text-anchor="middle" font-size="15" fill="var(--text)">${pct}%</text></svg>`}
+function masteryOf(cat){let att=0,cor=0;S.q.forEach(q=>{if(q.category===cat){const p=S.prog[q.id];if(p){att+=p.att;cor+=p.cor}}});return att?Math.round(cor/att*100):0}
+function Home(){
+  const r=rankOf(S.stats.xp),d=due(S.q).length,f=fresh(S.q).length,tc=todayCount(),gp=Math.min(100,Math.round(tc/(S.set.goal||20)*100));
+  return `
+  <div class="topbar"><div class="brand"><div class="mark">🧭</div><div><h1>Pusula GK</h1><p>Genel Kültür</p></div></div>
+    <button class="iconbtn" onclick="nav('settings')">⚙️</button></div>
+  <div class="levelcard"><div class="lt"><div><div class="rank">${esc(r.name)}</div><div class="lvl">Seviye ${r.lvl}${S.set.premium?' · ⭐ Premium':''}</div></div>
+    <div class="xp">${S.stats.xp} XP</div></div><div class="xpbar"><i style="width:${levelPct(S.stats.xp)}%"></i></div></div>
+  <div class="strip">
+    <div class="scard"><div class="n">${S.stats.answered}</div><div class="l">Toplam Soru</div></div>
+    <div class="scard"><div class="n">${acc()}%</div><div class="l">Başarı</div></div>
+    <div class="scard"><div class="n">${S.stats.streak||0}🔥</div><div class="l">Gün Serisi</div></div></div>
+  <div class="daily">${ring(gp)}<div><div class="dt">Günlük hedef: ${tc}/${S.set.goal||20}</div>
+    <div class="ds">${gp>=100?"Bugünkü hedefini tamamladın! 🎉":"Hadi birkaç soru daha çöz 💪"}</div></div></div>
+  <button class="btn amber" onclick="start({mode:'mixed'})">🚀 Akıllı Çalışmaya Başla</button>
+  <div class="lbl">Çalışma Modları</div>
+  <div class="modes">
+    <button class="mode" onclick="start({mode:'review'})"><div class="e">🔁</div><div class="t">Tekrar Zamanı</div><div class="d">${d} soru hazır</div></button>
+    <button class="mode" onclick="start({mode:'quick',count:10})"><div class="e">⚡</div><div class="t">Hızlı Test</div><div class="d">10 soruluk tur</div></button>
+    <button class="mode" onclick="nav('topics')"><div class="e">📂</div><div class="t">Konu Çalışması</div><div class="d">Kategori & alt konu</div></button>
+    <button class="mode" onclick="start({mode:'weak'})"><div class="e">🩹</div><div class="t">Zayıf Konularım</div><div class="d">Eksiklerini kapat</div></button>
+    <button class="mode" onclick="startChallenge()"><div class="e">📅</div><div class="t">Günün Meydan Okuması</div><div class="d">Günlük 10 soru</div>${S.set.premium?'':'<span class="lock">PRO</span>'}</button>
+    <button class="mode" onclick="startExam()"><div class="e">🎯</div><div class="t">Sınav Simülasyonu</div><div class="d">40 soru · süreli</div>${S.set.premium?'':'<span class="lock">PRO</span>'}</button>
+  </div>
+  <div class="lbl">Kategoriler</div>
+  <div class="cats">${CK.map(c=>{const i=CAT[c],m=masteryOf(c),tot=S.q.filter(q=>q.category===c).length;
+    return `<button class="cat" style="--c:${i.c}" onclick="nav('topics',{cat:'${c}'})"><div class="cn">${i.e} ${i.n}</div>
+    <div class="cm">${tot} soru · %${m} ustalık</div><div class="cbar"><i style="width:${m}%"></i></div></button>`}).join("")}</div>
+  ${S.set.premium?'':`<button class="btn" style="background:linear-gradient(135deg,#7c3aed,#4f46e5)" onclick="nav('premium')">⭐ Premium'a Geç — Tüm özellikler</button>`}
+  <button class="btn ghost" onclick="nav('stats')">📊 İstatistikler & Başarımlar</button>
+  <p class="note">${S.q.length} özgün soru · Tüm içerik kamuya açık genel bilgiye dayanır.</p>`}
+
+/* ---- topics ---- */
+function Topics(){
+  const cat=S.params.cat;
+  if(!cat){return `<div class="head"><button class="back" onclick="nav('home')">←</button><h2>📂 Konu Çalışması</h2></div>
+    <div class="cats">${CK.map(c=>{const i=CAT[c],t=S.q.filter(q=>q.category===c).length;
+      return `<button class="cat" style="--c:${i.c}" onclick="nav('topics',{cat:'${c}'})"><div class="cn">${i.e} ${i.n}</div><div class="cm">${t} soru</div></button>`}).join("")}</div>`}
+  const subs={};S.q.filter(q=>q.category===cat).forEach(q=>subs[q.sub]=(subs[q.sub]||0)+1);
+  const i=CAT[cat];
+  return `<div class="head"><button class="back" onclick="nav('topics')">←</button><h2>${i.e} ${i.n}</h2></div>
+    <button class="btn" style="background:linear-gradient(135deg,${i.c},${i.c}cc)" onclick="start({mode:'topic',category:'${cat}'})">Tüm kategoriyi çalış (${S.q.filter(q=>q.category===cat).length} soru)</button>
+    <div class="lbl">Alt Konular</div>
+    ${Object.entries(subs).sort((a,b)=>b[1]-a[1]).map(([s,n])=>`<button class="mode" style="width:100%;margin-bottom:9px" onclick="start({mode:'topic',category:'${cat}',sub:${JSON.stringify(s)}})">
+      <div class="t">${esc(s)}</div><div class="d">${n} soru</div></button>`).join("")}`}
+
+/* ---- study ---- */
+function start(opt){const s=build(opt);if(!s.length){toast("Bu seçimde uygun soru yok 🙂");return}
+  S.sess=s;S.i=0;S.sel=null;S.info={mode:opt.mode,start:Date.now(),correct:0,wrong:0,combo:0,xp:0,kind:opt.kind||"study"};nav("study")}
+function startChallenge(){if(needPro("challenge"))return;
+  const seed=parseInt(todayStr().replace(/-/g,""));const rng=mul(seed);
+  const s=shuffle(S.q,rng).slice(0,10);
+  S.sess=s;S.i=0;S.sel=null;S.info={mode:"challenge",start:Date.now(),correct:0,wrong:0,combo:0,xp:0,kind:"challenge"};
+  S.stats.lastChallenge=todayStr();saveS();nav("study")}
+function Study(){const q=S.sess[S.i];if(!q){nav("results");return""}
+  const p=S.i/S.sess.length,i=CAT[q.category];
+  return `<div class="prog"><i style="width:${p*100}%"></i></div>
+    <div class="meta"><span class="chip" style="background:${i.c}20;color:${i.c}">${i.e} ${i.n}</span>
+      <span class="chip" id="qtm">⏱️ 0s</span>${S.info.combo>1?`<span class="chip" style="background:var(--amber);color:#1a1200">🔥 ${S.info.combo} seri</span>`:""}
+      <span class="chip" style="margin-left:auto">${S.i+1}/${S.sess.length}</span></div>
+    <div class="qcard"><div class="qx">${esc(q.questionText)}</div></div>
+    <div class="opts">${LET.filter(L=>q.options[L]).map(L=>`<button class="opt" onclick="pick('${L}')"><span class="L">${L}</span><span>${esc(q.options[L])}</span></button>`).join("")}</div>
+    <div class="act"><button class="g" onclick="pick(null)">Bilmiyorum ↷</button><button class="g" onclick="quit()">Bitir</button></div>`}
+function pick(L){clearInterval(S.timer);S.sel=L;const q=S.sess[S.i],ok=L===q.correctAnswer;
+  if(ok){AU.ok();buzz(30);S.info.combo++}else{AU.no();buzz([40,40,40]);S.info.combo=0}nav("answer")}
+function Answer(){const q=S.sess[S.i],sel=S.sel,ok=sel===q.correctAnswer,i=CAT[q.category];
+  const gain=ok?(8+(q.difficulty||2)*3+Math.min(S.info.combo,6)):2;
+  return `<div class="banner ${ok?'ok':'no'}"><span class="x">${ok?'✅':'❌'}</span>
+    <span>${ok?'Doğru!':(sel?`Yanlış · Doğrusu: ${q.correctAnswer}`:`Cevap: ${q.correctAnswer}`)}</span><span class="xp">+${gain} XP</span></div>
+    <div class="opts">${LET.filter(L=>q.options[L]).map(L=>{const c=L===q.correctAnswer,w=L===sel&&!c;
+      return `<div class="opt ${c?'ok':''} ${w?'no':''}"><span class="L">${L}</span><span>${esc(q.options[L])}</span>${c?'<span class="mk" style="color:var(--ok)">✓</span>':w?'<span class="mk" style="color:var(--no)">✗</span>':''}</div>`}).join("")}</div>
+    <div class="expl"><div class="h">📖 Açıklama</div><div class="b">${esc(q.explanation||("Doğru cevap "+q.correctAnswer+" şıkkıdır."))}</div>
+      <span class="tag">${i.e} ${i.n} · ${esc(q.sub||"")}</span></div>
+    <div class="rate"><div class="h">Bu soruyu ne kadar iyi biliyordun?</div><div class="rrow">
+      <button class="rb" onclick="next(1)"><span class="e">😰</span>Hiç</button><button class="rb" onclick="next(2)"><span class="e">😕</span>Zor</button>
+      <button class="rb" onclick="next(3)"><span class="e">🙂</span>Orta</button><button class="rb" onclick="next(4)"><span class="e">😊</span>İyi</button>
+      <button class="rb" onclick="next(5)"><span class="e">😎</span>Çok İyi</button></div></div>`}
+function next(rating){const q=S.sess[S.i],ok=S.sel===q.correctAnswer,prevLvl=rankOf(S.stats.xp).lvl;
+  const g=record(q.id,ok,rating);S.info.xp+=g;if(ok)S.info.correct++;else S.info.wrong++;
+  checkAch();const newLvl=rankOf(S.stats.xp).lvl;
+  S.i++;S.sel=null;
+  if(newLvl>prevLvl){AU.up();celebrate(newLvl);return}
+  if(S.i>=S.sess.length)nav("results");else nav("study")}
+function quit(){if(S.i===0){nav("home");return}nav("results")}
+function celebrate(lvl){const r=rankOf(S.stats.xp);const ov=document.createElement("div");ov.className="levelup";
+  ov.innerHTML=`<div class="box"><div class="c">🎉</div><h2>Seviye ${lvl}!</h2><p style="color:var(--muted)">Yeni unvanın: <b>${esc(r.name)}</b></p>
+    <button class="btn amber" style="margin-top:16px" onclick="this.closest('.levelup').remove();afterLevel()">Devam</button></div>`;
+  document.body.appendChild(ov);for(let i=0;i<24;i++)confetti();}
+function afterLevel(){if(S.i>=S.sess.length)nav("results");else nav("study")}
+function confetti(){const c=document.createElement("div");c.className="confetti";
+  c.style.left=Math.random()*100+"vw";c.style.background=["#f59e0b","#4f46e5","#0d9488","#e11d48","#7c3aed"][Math.floor(Math.random()*5)];
+  c.style.transform=`rotate(${Math.random()*360}deg)`;document.body.appendChild(c);
+  const dur=1200+Math.random()*1200;c.animate([{top:"-20px",opacity:1},{top:"100vh",opacity:.2}],{duration:dur,easing:"ease-in"});
+  setTimeout(()=>c.remove(),dur)}
+function Results(){const info=S.info||{correct:0,wrong:0,xp:0,start:Date.now()};const done=info.correct+info.wrong;
+  const pct=done?Math.round(info.correct/done*100):0,mins=Math.max(1,Math.round((Date.now()-info.start)/6e4));
+  const msg=pct>=80?"Muhteşem! 🌟":pct>=60?"Güzel iş! 👏":done?"Çalışmaya devam 💪":"";
+  return `<div style="text-align:center;margin-top:10px"><div style="font-size:56px">${info.kind==="challenge"?"📅":"🎉"}</div>
+    <h2 style="font-size:23px">${info.kind==="challenge"?"Meydan Okuma Bitti":"Oturum Tamamlandı"}</h2><p style="color:var(--muted)">${msg}</p></div>
+  <div class="strip">
+    <div class="scard"><div class="n" style="color:var(--ok)">${info.correct}</div><div class="l">Doğru</div></div>
+    <div class="scard"><div class="n" style="color:var(--no)">${info.wrong}</div><div class="l">Yanlış</div></div>
+    <div class="scard"><div class="n" style="color:var(--amber)">+${info.xp}</div><div class="l">XP</div></div></div>
+  <div class="panel"><div class="bar"><div class="l"><span>Başarı</span><span>${pct}% · ${done} soru · ${mins} dk</span></div>
+    <div class="tr"><i style="width:${pct}%;background:linear-gradient(90deg,var(--primary),var(--teal))"></i></div></div></div>
+  <button class="btn amber" onclick="start({mode:'mixed'})">🔁 Devam Et</button>
+  <button class="btn ghost" onclick="nav('home')">🏠 Ana Sayfa</button>`}
+
+/* ---- stats ---- */
+function Stats(){const r=rankOf(S.stats.xp);
+  return `<div class="head"><button class="back" onclick="nav('home')">←</button><h2>📊 İstatistikler</h2></div>
+  <div class="levelcard"><div class="lt"><div><div class="rank">${esc(r.name)}</div><div class="lvl">Seviye ${r.lvl}</div></div><div class="xp">${S.stats.xp} XP</div></div>
+    <div class="xpbar"><i style="width:${levelPct(S.stats.xp)}%"></i></div></div>
+  <div class="strip"><div class="scard"><div class="n">${S.stats.answered}</div><div class="l">Soru</div></div>
+    <div class="scard"><div class="n">${acc()}%</div><div class="l">Başarı</div></div>
+    <div class="scard"><div class="n">${S.stats.streak||0}🔥</div><div class="l">Seri</div></div></div>
+  <div class="panel"><h3>Kategori Ustalığı</h3>${CK.map(c=>{const i=CAT[c],m=masteryOf(c);
+    let att=0;S.q.forEach(q=>{if(q.category===c&&S.prog[q.id])att+=S.prog[q.id].att});
+    return `<div class="bar"><div class="l"><span>${i.e} ${i.n}</span><span>${m}%</span></div><div class="tr"><i style="width:${m}%;background:${i.c}"></i></div>
+    <div style="font-size:11px;color:var(--muted);margin-top:2px">${att} deneme</div></div>`}).join("")}</div>
+  <div class="panel"><h3>Son 10 Hafta Aktivite</h3><div class="heat">${heatmap()}</div></div>
+  <div class="panel"><h3>🏅 Başarımlar (${S.stats.ach.length}/${ACHS.length})</h3><div class="ach">${ACHS.map(a=>{const on=S.stats.ach.includes(a.id);
+    return `<div class="abadge ${on?'on':''}"><div class="e">${on?a.e:"🔒"}</div><div class="n">${a.n}</div><div class="d">${a.d}</div></div>`}).join("")}</div></div>`}
+function heatmap(){const days=70,out=[];const lv=["var(--border)","#5eead4","#2dd4bf","#0d9488","#0f766e"];
+  for(let k=days-1;k>=0;k--){const ds=new Date(Date.now()-k*DAY).toISOString().slice(0,10);const c=S.stats.daily[ds]||0;
+    const idx=c===0?0:c<5?1:c<10?2:c<20?3:4;out.push(`<span style="background:${lv[idx]}" title="${ds}: ${c}"></span>`)}return out.join("")}
+
+/* ---- premium ---- */
+function Premium(){return `<div class="head"><button class="back" onclick="nav('home')">←</button><h2>⭐ Premium</h2></div>
+  <div class="pro-hero"><div class="c">⭐</div><h2>Pusula GK Premium</h2><p>Tüm potansiyelini aç</p></div>
+  <ul class="pro-list">
+    <li><span class="ic">🎯</span><div><b>Sınav Simülasyonu</b><br><span>Gerçek sınav formatında, süreli denemeler</span></div></li>
+    <li><span class="ic">📅</span><div><b>Günün Meydan Okuması</b><br><span>Her gün yeni 10 soruluk özel set</span></div></li>
+    <li><span class="ic">📊</span><div><b>Detaylı Analizler</b><br><span>Konu konu ustalık ve gelişim grafikleri</span></div></li>
+    <li><span class="ic">🚀</span><div><b>Reklamsız & sınırsız</b><br><span>Tüm 1000+ soruya tam erişim</span></div></li>
+  </ul>
+  <div class="price">₺149,99 <span style="font-size:14px;color:var(--muted);font-weight:600">/ tek seferlik</span></div>
+  <button class="btn amber" onclick="buyPro()">⭐ Premium'u Aç</button>
+  <button class="btn ghost" onclick="restorePro()">Satın alımı geri yükle</button>
+  <p class="note">Bu bir demo açılış ekranıdır. Mağaza sürümünde satın alma, Google Play Billing / Apple StoreKit ile bağlanır (README'ye bakın).</p>`}
+function buyPro(){S.set.premium=true;saveSet();toast("Premium etkin! ⭐ (demo)");nav("home")}
+function restorePro(){toast("Geri yüklenecek satın alım bulunamadı")}
+
+/* ---- settings ---- */
+function Settings(){const s=S.set;return `<div class="head"><button class="back" onclick="nav('home')">←</button><h2>⚙️ Ayarlar</h2></div>
+  <div class="panel">
+    <div class="row"><div><div class="t">Günlük hedef</div><div class="d">Günde kaç soru</div></div><div class="step"><button onclick="bump('goal',-5)">−</button><span class="v">${s.goal}</span><button onclick="bump('goal',5)">+</button></div></div>
+    <div class="row"><div><div class="t">Ses efektleri</div></div><div class="tog ${s.sound?'on':''}" onclick="tog('sound')"><i></i></div></div>
+    <div class="row"><div><div class="t">Titreşim</div><div class="d">Dokunsal geri bildirim</div></div><div class="tog ${s.haptics?'on':''}" onclick="tog('haptics')"><i></i></div></div>
+    <div class="row"><div><div class="t">Karanlık mod</div></div><div class="tog ${s.theme==='dark'?'on':''}" onclick="togTheme()"><i></i></div></div>
+  </div>
+  <div class="panel"><div class="row"><div><div class="t">⭐ Premium</div><div class="d">${s.premium?'Etkin':'Kapalı'}</div></div>
+    ${s.premium?'<span class="chip" style="background:var(--amber);color:#1a1200">PRO</span>':`<button class="back" onclick="nav('premium')">Aç</button>`}</div></div>
+  <button class="danger" onclick="resetAll()">🗑️ Tüm İlerlemeyi Sıfırla</button>
+  <p class="note">Sürüm 1.0 · Veriler yalnızca bu cihazda saklanır.</p>`}
+function bump(k,d){S.set[k]=Math.max(5,Math.min(60,S.set[k]+d));saveSet();render()}
+function tog(k){S.set[k]=!S.set[k];saveSet();render();if(k==="sound"&&S.set.sound)AU.ok();if(k==="haptics"&&S.set.haptics)buzz(40)}
+function togTheme(){S.set.theme=S.set.theme==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",S.set.theme);saveSet();render()}
+function resetAll(){if(confirm("Tüm ilerleme, XP ve başarımlar silinsin mi?")){localStorage.removeItem("pgk_prog");localStorage.removeItem("pgk_stats");load();toast("Sıfırlandı");nav("home")}}
+
+/* ---- exam ---- */
+function startExam(){if(needPro("exam"))return;
+  const pool=shuffle(S.q).slice(0,40);S.exam={qs:interleave(pool),ans:{},i:0,start:Date.now(),limit:40*60,done:false};nav("exam")}
+function Exam(){const e=S.exam,q=e.qs[e.i],i=CAT[q.category];
+  return `<div class="ebar"><button class="back" onclick="if(confirm('Sınavdan çıkılsın mı?'))nav('home')">✕</button>
+    <span class="tm" id="etm">40:00</span><span class="chip">${Object.keys(e.ans).length}/${e.qs.length}</span></div>
+  <div class="prog"><i style="width:${(e.i+1)/e.qs.length*100}%"></i></div>
+  <div class="meta"><span class="chip" style="background:${i.c}20;color:${i.c}">${i.e} ${i.n}</span><span class="chip" style="margin-left:auto">Soru ${e.i+1}/${e.qs.length}</span></div>
+  <div class="qcard"><div class="qx">${esc(q.questionText)}</div></div>
+  <div class="opts">${LET.filter(L=>q.options[L]).map(L=>{const on=e.ans[q.id]===L;
+    return `<button class="opt" style="${on?'border-color:var(--primary);background:var(--surface-2)':''}" onclick="eans('${L}')"><span class="L" style="${on?'background:var(--primary);color:#fff':''}">${L}</span><span>${esc(q.options[L])}</span></button>`}).join("")}</div>
+  <div class="act"><button class="g" onclick="emove(-1)">◀</button><button class="g" onclick="emove(1)">▶</button></div>
+  <div class="panel"><h3>Soru Haritası</h3><div class="enav">${e.qs.map((qq,k)=>`<button class="qn ${e.ans[qq.id]?'ans':''} ${k===e.i?'cur':''}" onclick="egoto(${k})">${k+1}</button>`).join("")}</div></div>
+  <button class="btn amber" onclick="finishExam()">✅ Sınavı Bitir</button>`}
+function eans(L){S.exam.ans[S.exam.qs[S.exam.i].id]=L;render()}
+function emove(d){S.exam.i=Math.max(0,Math.min(S.exam.qs.length-1,S.exam.i+d));render()}
+function egoto(k){S.exam.i=k;render()}
+function startExamTimer(){clearInterval(S.timer);S.timer=setInterval(()=>{const e=S.exam;if(!e)return;
+  const left=e.limit-Math.floor((Date.now()-e.start)/1e3),el=document.getElementById("etm");
+  if(left<=0){finishExam();return}if(el){const m=Math.floor(left/60),s=left%60;el.textContent=`${m}:${String(s).padStart(2,"0")}`;el.classList.toggle("warn",left<300)}},1000)}
+function finishExam(){const e=S.exam;if(!e||e.done)return;e.done=true;clearInterval(S.timer);let cor=0;
+  e.qs.forEach(q=>{const a=e.ans[q.id];if(a){const ok=a===q.correctAnswer;record(q.id,ok,ok?4:1);if(ok)cor++}});
+  e.cor=cor;e.elapsed=Math.floor((Date.now()-e.start)/1e3);checkAch();nav("examEnd")}
+function ExamEnd(){const e=S.exam,ansd=Object.keys(e.ans).length,wrong=ansd-e.cor,empty=e.qs.length-ansd;
+  const net=Math.max(0,e.cor-wrong/4),pct=Math.round(e.cor/e.qs.length*100),m=Math.floor(e.elapsed/60),s=e.elapsed%60;
+  return `<div style="text-align:center;margin-top:10px"><div style="font-size:54px">🎯</div><h2>Sınav Sonucu</h2></div>
+  <div class="strip"><div class="scard"><div class="n" style="color:var(--ok)">${e.cor}</div><div class="l">Doğru</div></div>
+    <div class="scard"><div class="n" style="color:var(--no)">${wrong}</div><div class="l">Yanlış</div></div>
+    <div class="scard"><div class="n">${empty}</div><div class="l">Boş</div></div></div>
+  <div class="strip"><div class="scard"><div class="n">${net.toFixed(2)}</div><div class="l">Net (D−Y/4)</div></div>
+    <div class="scard"><div class="n">${pct}%</div><div class="l">Başarı</div></div>
+    <div class="scard"><div class="n">${m}:${String(s).padStart(2,"0")}</div><div class="l">Süre</div></div></div>
+  <div class="panel"><h3>Yanlışların</h3>${e.qs.filter(q=>e.ans[q.id]&&e.ans[q.id]!==q.correctAnswer).slice(0,30).map(q=>
+    `<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--border);font-size:13px">
+    <span>${CAT[q.category].e} ${esc(q.questionText.slice(0,40))}…</span><span><b style="color:var(--no)">${e.ans[q.id]}</b>→<b style="color:var(--ok)">${q.correctAnswer}</b></span></div>`).join("")||'<p class="center">Yanlışın yok 👏</p>'}</div>
+  <button class="btn amber" onclick="startExam()">🔁 Yeni Sınav</button><button class="btn ghost" onclick="nav('home')">🏠 Ana Sayfa</button>`}
+
+/* ---- timer ---- */
+function startQTimer(){S.qStart=Date.now();clearInterval(S.timer);S.timer=setInterval(()=>{const el=document.getElementById("qtm");if(el)el.textContent="⏱️ "+Math.floor((Date.now()-S.qStart)/1e3)+"s"},1000)}
+
+/* ---- PWA install ---- */
+let deferred=null;const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+
+/* ---- boot ---- */
+function boot(){const d=window.PGK_DATA;
+  if(!d||!d.questions){document.getElementById("app").innerHTML='<div class="wrap"><p class="center">Soru verisi yüklenemedi. questions.js dosyasını kontrol et.</p></div>';return}
+  S.q=d.questions;S.q.forEach(q=>S.byId[q.id]=q);load();nav(S.set.onboarded?"home":"onboard")}
+boot();
+</script>
+</body>
+</html>
